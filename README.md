@@ -6,6 +6,18 @@ Estimate poverty and electricity access for each LGA, show how sure you are, and
 
 > **The data are synthetic.** They imitate Gambian patterns, but no real household is in them. They are not official statistics and must not be quoted as such. Only the map boundaries are real.
 
+## Try it first: 45 minutes, Excel only
+
+New to data work? Start here. Six towns, one water programme. Find out why the town with the highest figure may not be the safest choice. You need no coding.
+
+1. Click **`try_it_first.xlsx`** in the list of files above.
+2. Click the **download** button (the arrow pointing down) at the top right of the page that opens.
+3. Open the file in Excel on a computer. If a yellow bar appears at the top, click **Enable Editing**.
+
+The answers are on the last sheet. If you enjoy it, the full project is below. It needs Python or R.
+
+**Want to learn this with a teacher?** Write to [datalabglobal2023@gmail.com](mailto:datalabglobal2023@gmail.com) and ask about our courses.
+
 ## The situation
 
 A minister has money for one programme and asks: *which LGAs are furthest behind on poverty and electricity, and how sure can we be?*
