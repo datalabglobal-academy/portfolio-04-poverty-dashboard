@@ -1,0 +1,127 @@
+---
+title: "Poverty and electricity in The Gambia"
+author: "Synthetic training data, not official statistics"
+format:
+  dashboard:
+    theme: cosmo
+    css: style.css
+    embed-resources: true
+---
+
+```{r}
+#| include: false
+suppressPackageStartupMessages({library(ggplot2); library(sf)})
+
+root <- if (dir.exists("../data")) ".." else "."
+results <- read.csv(file.path(root, "outputs", "results.csv"))
+lgas <- st_read(file.path(root, "data", "lga_boundaries.geojson"), quiet = TRUE)
+
+pick <- function(indicator, level) results[results$indicator == indicator & results$level == level, ]
+
+headline <- function(indicator, name) {
+  x <- results$estimate[results$indicator == indicator & results$name == name]
+  if (length(x) == 0) "to do" else sprintf("%.1f%%", x[1])
+}
+
+# Labels sit outside the country, joined by a line
+label_at <- data.frame(
+  lga = c("Banjul", "Kanifing", "Brikama", "Kerewan", "Mansakonko", "Kuntaur", "Janjanbureh", "Basse"),
+  px = c(-16.59, -16.68, -16.45, -16.05, -15.63, -15.13, -14.83, -14.17),   # a point inside the LGA
+  py = c(13.45, 13.45, 13.21, 13.52, 13.38, 13.72, 13.50, 13.35),
+  x = c(-16.62, -17.02, -16.45, -16.05, -15.55, -15.13, -14.90, -14.17),    # its label, outside the country
+  y = c(13.72, 13.60, 12.98, 13.78, 13.10, 14.00, 13.18, 13.02))
+
+blues <- c("#dbe7f0", "#a9c6dc", "#6b9fc4", "#34729f", "#124a70")
+bands <- c("0 to 20%", "20 to 40%", "40 to 60%", "60 to 80%", "80 to 100%")
+
+draw_map <- function(indicator) {
+  d <- pick(indicator, "LGA")[c("name", "estimate", "low", "high", "label")]
+  m <- merge(lgas, d, by.x = "lga", by.y = "name", all.x = TRUE)
+  m$band <- cut(m$estimate, seq(0, 100, 20), bands, right = FALSE, include.lowest = TRUE)
+  text <- merge(label_at, d, by.x = "lga", by.y = "name", all.x = TRUE)
+  text$show <- ifelse(is.na(text$estimate), text$lga, sprintf("%s\n%.0f%%", text$lga, text$estimate))
+  ggplot(m) +
+    geom_sf(aes(fill = band), colour = "white", linewidth = 0.4) +
+    geom_segment(data = text, aes(x = x, y = y, xend = px, yend = py), colour = "#55606a", linewidth = 0.3) +
+    geom_label(data = text, aes(x, y, label = show), size = 3.6, label.size = 0, fill = "white", lineheight = 0.95) +
+    scale_fill_manual(values = setNames(blues, bands), drop = FALSE, na.value = "#eeeeee",
+                      na.translate = FALSE, name = NULL) +
+    coord_sf(xlim = c(-17.2, -13.7), ylim = c(12.85, 14.15), expand = FALSE) +
+    theme_void(base_size = 13) + theme(legend.position = "bottom")
+}
+```
+
+## Row {height=15%}
+
+```{r}
+#| content: valuebox
+#| title: "Electricity, national"
+#| color: light
+list(value = headline("electricity", "The Gambia"))
+```
+
+```{r}
+#| content: valuebox
+#| title: "Electricity, rural"
+#| color: light
+list(value = headline("electricity", "Rural"))
+```
+
+```{r}
+#| content: valuebox
+#| title: "Poverty, national"
+#| color: light
+list(value = headline("poverty", "The Gambia"))
+```
+
+```{r}
+#| content: valuebox
+#| title: "Poverty, rural"
+#| color: light
+list(value = headline("poverty", "Rural"))
+```
+
+## Row {height=40%}
+
+```{r}
+#| title: "Households with electricity, by LGA"
+#| fig-width: 11
+#| fig-height: 3
+draw_map("electricity")
+```
+
+## Row {height=45%}
+
+```{r}
+#| title: "Your ranked chart"
+# TASK A: a ranked chart of poverty by LGA
+# - one dot for each LGA, sorted by the estimate
+# - a line showing the 95% interval
+# - a different symbol or colour for each reliability label
+# - a dotted line at the national figure
+
+cat("TASK A: a ranked chart of poverty by LGA")    # delete this line when you add your chart
+```
+
+```{r}
+#| title: "Your poverty map"
+# TASK B: a map of poverty
+# Start from draw_map("poverty").
+# Then make LGAs labelled "Unreliable" look different,
+# so that nobody reads them as firm figures.
+
+cat("TASK B: a map of poverty")    # delete this line when you add your chart
+```
+
+::: {.card .findings}
+**What this shows**
+
+**TASK C.** Replace this text with your findings, in three or four sentences for a minister.
+
+- The main message, with its interval
+- One comparison that is safe to make, and one that is not
+- What the reader should be careful about
+
+Source: Data Lab Global synthetic household survey, 1,956 households. Boundaries: Gambia Bureau of Statistics, 2024, simplified.
+:::
+

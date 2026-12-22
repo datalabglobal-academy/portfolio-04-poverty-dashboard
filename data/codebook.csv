@@ -1,0 +1,9 @@
+variable,label,codes
+hh,Household number,
+ea,"Enumeration area, the first stage of selection",
+lga,"Local Government Area, the stratum",
+area,Urban or rural residence,
+hh_size,Number of usual household members,
+weight,"Household sampling weight: how many households this one represents",
+consumption_pc,"Consumption per person per year, in dalasi (GMD), rounded to the nearest 10",
+electricity,Household has electricity,1 = Yes; 2 = No

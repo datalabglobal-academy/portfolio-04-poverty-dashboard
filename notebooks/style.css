@@ -1,0 +1,6 @@
+body, .card, .value-box, .navbar, h1, h2, h3, p {
+  font-family: Helvetica, Arial, sans-serif !important;
+}
+.navbar-title { font-weight: 600; }
+.findings { padding: 1rem 1.25rem; overflow: auto; }
+.findings p, .findings ul { margin-bottom: 0.6rem; }
